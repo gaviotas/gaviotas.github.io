@@ -1,0 +1,117 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { info } from "../lib/data";
+
+const emails = [
+  { label: "Samsung Electronics", address: info.email },
+  { label: "Yonsei University", address: info.university_email },
+];
+
+const profiles = [
+  { label: "Google Scholar", icon: "google-scholar", description: "Publications and citations", href: info.google_scholar },
+  { label: "GitHub", icon: "github", description: "Research code and implementations", href: info.github },
+  { label: "LinkedIn", icon: "linkedin", description: "Professional background", href: info.linkedin },
+].filter(profile => profile.href);
+---
+
+<BaseLayout title="Contact" sideBarActiveItemID="contact">
+  <h1 class="page-title mb-5">Contact</h1>
+
+  <section class="email-section mt-2 py-6" aria-labelledby="email-heading">
+    <h2 id="email-heading" class="font-bold mb-1">Email</h2>
+    {emails.map(({ label, address }) => (
+      <div class="email-row">
+        <div class="email-line">
+          <a class="email-address" href={`mailto:${address}`}>
+            <span class="email-label">{label}</span>
+            <span class="address">{address}</span>
+          </a>
+          <button class="copy-button" type="button" data-email={address} aria-label={`Copy ${label} email address`} title={`Copy ${address}`} hidden>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g class="copy-icon"><rect x="8" y="8" width="12" height="12" rx="2.5" /><path d="M16 5V4H4v12h1" /></g>
+              <path class="check-icon" d="m5 12 4 4L19 6" />
+            </svg>
+          </button>
+        </div>
+        <p class="copy-status" role="status"></p>
+      </div>
+    ))}
+  </section>
+
+  <section class="mt-8 mb-10" aria-labelledby="profiles-heading">
+    <h2 id="profiles-heading" class="text-2xl font-bold mb-3">Find me online</h2>
+    <ul>
+      {profiles.map(profile => (
+        <li>
+          <a class="profile-row" href={profile.href} target="_blank" rel="noopener">
+            <div class="profile-identity">
+              <span class="profile-logo" style={`--logo: url(/assets/icons/${profile.icon}.svg)`} aria-hidden="true"></span>
+              <div>
+              <h3 class="font-bold">{profile.label}</h3>
+              <p class="text-sm mt-1">{profile.description}</p>
+              </div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" /></svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+
+  .profile-identity { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+  .profile-logo { width: 22px; height: 22px; flex-shrink: 0; background: var(--text-color); mask: var(--logo) center / contain no-repeat; }
+  .email-section { border-block: 1px solid var(--border-color); }
+  .email-row { padding: .8rem .5rem; }
+  .email-row + .email-row { border-top: 1px solid var(--border-color); }
+  .email-line { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .email-address { display: grid; min-width: 0; min-height: 48px; align-content: center; gap: 3px; }
+  .email-label { color: var(--muted-color); font-size: .9rem; }
+  .address { overflow-wrap: anywhere; font-size: 1.1rem; font-weight: 600; color: var(--accent-color); }
+  .email-address:hover .address { text-decoration: underline; text-underline-offset: 4px; }
+  .copy-button { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; color: var(--accent-color); background: var(--surface-color); border-radius: 50%; }
+  .copy-button[hidden], .check-icon, .copied .copy-icon { display: none; }
+  .copied .check-icon { display: block; }
+  .copy-button:hover { box-shadow: inset 0 0 0 1px var(--accent-underline-color); }
+  .copy-button.copied { color: var(--affiliation-color); background: var(--affiliation-background); }
+  .copy-status { color: var(--accent-color); font-size: .9rem; }
+  .profile-row:hover .profile-logo { background: var(--accent-color); }
+  .profile-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1rem .5rem; border-bottom: 1px solid var(--border-color); }
+  .profile-row h3 { color: var(--text-color); }
+  .profile-row svg { color: var(--accent-color); flex-shrink: 0; transition: transform .18s; }
+  .profile-row:hover svg { transform: translate(2px, -2px); }
+  .profile-row:hover { background: var(--surface-color); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-button').forEach(button => {
+    const row = button.closest('.email-row')!;
+    const status = row.querySelector<HTMLElement>('.copy-status')!;
+    let timer: number;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      clearTimeout(timer);
+      button.classList.remove('copied');
+      try {
+        await navigator.clipboard.writeText(button.dataset.email!);
+        button.classList.add('copied');
+        status.classList.add('sr-only');
+        status.textContent = 'Email address copied.';
+        timer = window.setTimeout(() => {
+          button.classList.remove('copied');
+          status.textContent = '';
+        }, 2200);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(row.querySelector('.address')!);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        status.classList.remove('sr-only');
+        status.textContent = 'Address selected. Please copy it using your browser.';
+      }
+    });
+  });
+</script>

@@ -1,0 +1,87 @@
+headline: "Learning from"
+headline_emphasis: "Imperfect Data"
+headline_subtitle: "Beyond the Lab"
+
+introduction: >-
+  Hi, I’m Minhyun. My research began with a question: how can visual models learn effectively
+  from <span class="number-list">limited, noisy, or incomplete data</span>?
+
+background: >-
+  Today, at <span class="affiliation-emphasis">Samsung Electronics</span>, I apply AI to
+  real-world problems in the semiconductor industry. My research interests have also
+  grown to include <b class="agentic">agentic AI</b>.
+
+research_background: >-
+  I received my M.S. and Ph.D. in Integrated Technology from <span class="affiliation-emphasis">Yonsei University</span>,
+  advised by Prof.
+  <a href="https://scholar.google.com/citations?user=KB5XZGIAAAAJ&hl=en" target="_blank" rel="noopener">Hyunjung Shim</a>.
+  During my research internship at <span class="affiliation-emphasis">NAVER AI Lab</span>, I worked with
+  <a href="https://8uos.github.io/" target="_blank" rel="noopener">Song Park</a>,
+  <a href="https://sites.google.com/view/byeongho-heo/home" target="_blank" rel="noopener">Byeongho Heo</a>,
+  and <a href="https://sites.google.com/site/dyhan0920/" target="_blank" rel="noopener">Dongyoon Han</a>
+  on storage-efficient visual training.
+
+research_areas:
+  - title: "Limited supervision"
+    diagram: "supervision"
+    description: >-
+      Segmentation and localization using image labels, point annotations,
+      and saliency cues.
+
+  - title: "Visual representations"
+    diagram: "representation"
+    description: >-
+      Language-guided segmentation and compact representations for
+      storage-efficient visual training.
+
+  - title: "Industrial applications"
+    diagram: "layout"
+    description: >-
+      Applying AI to real-world problems in the semiconductor industry.
+
+# Curated first/co-first-author projects; one per year, newest first.
+featured_publications:
+  - "MaskRIS: Semantic Distortion-aware Data Augmentation for Referring Image Segmentation"
+  - "SeiT++: Masked Token Modeling Improves Storage-efficient Training"
+  - "Saliency as Pseudo-Pixel Supervision for Weakly and Semi-Supervised Semantic Segmentation"
+  - "Threshold Matters in WSSS: Manipulating the Activation for the Robust and Accurate Segmentation Model Against Thresholds"
+  - "Railroad Is Not a Train: Saliency As Pseudo-Pixel Supervision for Weakly Supervised Semantic Segmentation"
+  - "PsyNet: Self-Supervised Approach to Object Localization Using Point Symmetric Transformation"
+
+publication_keywords:
+  "MaskRIS: Semantic Distortion-aware Data Augmentation for Referring Image Segmentation":
+    - "Vision–Language"
+    - "Data Augmentation"
+  "SeiT++: Masked Token Modeling Improves Storage-efficient Training":
+    - "Storage-Efficient Learning"
+    - "Masked Token Modeling"
+  "Saliency as Pseudo-Pixel Supervision for Weakly and Semi-Supervised Semantic Segmentation":
+    - "Weak & Semi-Supervision"
+    - "Saliency Guidance"
+  "Threshold Matters in WSSS: Manipulating the Activation for the Robust and Accurate Segmentation Model Against Thresholds":
+    - "Weak Supervision"
+    - "Threshold Robustness"
+  "Railroad Is Not a Train: Saliency As Pseudo-Pixel Supervision for Weakly Supervised Semantic Segmentation":
+    - "Weak Supervision"
+    - "Saliency Guidance"
+  "PsyNet: Self-Supervised Approach to Object Localization Using Point Symmetric Transformation":
+    - "Self-Supervised Learning"
+    - "Object Localization"
+  "Keep It CALM: Analyzing the Limits of Global Unsafety in Text-to-Image Generation":
+    - "Text-to-Image"
+    - "Generation Safety"
+  "Blind to Position, Biased in Language: Probing Mid-Layer Representational Bias in Vision-Language Encoders for Zero-Shot Language-Grounded Spatial Understanding":
+    - "Spatial Grounding"
+    - "Multilingual Bias"
+  "Fine-Grained Image-Text Correspondence with Cost Aggregation for Open-Vocabulary Part Segmentation":
+    - "Part Segmentation"
+    - "Cost Aggregation"
+  "Understanding Multi-Granularity for Open-Vocabulary Part Segmentation":
+    - "Open Vocabulary"
+    - "Part Segmentation"
+  "HybridMatch: Semi-Supervised Facial Landmark Detection via Hybrid Heatmap Representations":
+    - "Facial Landmarks"
+    - "Semi-Supervision"
+  "Rethinking Weakly Supervised Semantic Segmentation Utilizing Both Point and Image Labels":
+    - "Point Supervision"
+    - "Noise Filtering"

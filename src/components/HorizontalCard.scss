@@ -1,0 +1,45 @@
+.horizontal-card{
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0.75rem 0.5rem;
+    margin: 0.25rem 0;
+
+    &--clickable:hover {
+        background-color: var(--surface-color) !important;
+    }
+
+    .horizontal-card-tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        color: var(--accent-color);
+        border-radius: 10px;
+    }
+
+    .resource-label {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        min-height: 36px;
+        padding: 0 .8rem;
+        border: 1px solid var(--accent-underline-color);
+        border-radius: 10px;
+        font-size: .95rem;
+        font-weight: 600;
+        transition: background .16s, border-color .16s;
+    }
+
+    .horizontal-card-tag:is(:hover, :focus-visible) .resource-label {
+        border-color: currentColor;
+        background: var(--surface-color);
+    }
+
+    .horizontal-card-tag:active .resource-label {
+        color: var(--accent-ink);
+        background: var(--accent-color);
+    }
+
+    .horizontal-card-tag:focus-visible { outline-offset: -2px; }
+}

@@ -1,0 +1,58 @@
+experiences:
+  - place: "Samsung Electronics"
+    logo: "/assets/organizations/samsung-blue.svg"
+    logo_width: 130
+    logo_height: 29
+    start: "2024-10"
+    end: "present"
+    title: "Staff Engineer"
+    subtitle: "I apply AI to practical challenges in the semiconductor industry."
+    keywords: ["Applied AI", "Semiconductors"]
+    category: "work"
+
+  - place: "NAVER AI Lab"
+    logo: "/assets/organizations/naver-green.png"
+    logo_width: 716
+    logo_height: 138
+    start: "2023-07"
+    end: "2023-12"
+    title: "Research Intern"
+    subtitle: "Researched ways to reduce storage requirements for large-scale vision training."
+    keywords: ["Storage-efficient learning", "Visual representation"]
+    paper: "SeiT++"
+    note: "Mentored by <a href=\"https://8uos.github.io/\" target=\"_blank\" rel=\"noopener\">Song Park</a>, <a href=\"https://sites.google.com/view/byeongho-heo/home\" target=\"_blank\" rel=\"noopener\">Byeongho Heo</a>, and <a href=\"https://sites.google.com/site/dyhan0920/\" target=\"_blank\" rel=\"noopener\">Dongyoon Han</a>."
+    category: "work"
+
+  - place: "Yonsei University"
+    logo: "/assets/organizations/yonsei-blue.png"
+    logo_width: 173
+    logo_height: 173
+    keywords: ["Weakly supervised learning", "Computer vision"]
+    links:
+      - { label: "Publications", href: "/publications/" }
+      - { label: "KCCV 2024 Doctoral Colloquium", href: "/awards/#kccv-2024" }
+    start: "2019-03"
+    end: "2024-08"
+    title: "M.S. and Ph.D. in Integrated Technology"
+    note: "Advised by Prof. <a href=\"https://scholar.google.com/citations?user=KB5XZGIAAAAJ&hl=en\" target=\"_blank\" rel=\"noopener\">Hyunjung Shim</a>."
+    category: "school"
+
+  - place: "Yonsei University"
+    logo: "/assets/organizations/yonsei-blue.png"
+    logo_width: 173
+    logo_height: 173
+    start: "2012-03"
+    end: "2019-02"
+    title: "B.S. in Computer Science"
+    category: "school"
+
+  - place: "Yonsei University"
+    unit: "Database Lab"
+    logo: "/assets/organizations/yonsei-blue.png"
+    logo_width: 173
+    logo_height: 173
+    start: "2018-01"
+    end: "2018-09"
+    title: "Research Intern"
+    note: "Advised by Prof. Wonsuk Lee."
+    category: "research"

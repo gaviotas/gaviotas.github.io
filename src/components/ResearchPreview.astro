@@ -1,0 +1,355 @@
+---
+const { visual, title, paperUrl } = Astro.props;
+const { views, comparison, detail, image, width, height, alt } = visual;
+const metrics = comparison?.left.storage ? [comparison.left, comparison.right] : null;
+const benchmark = comparison?.benchmark;
+const textInput = comparison?.text_input;
+const name = comparison?.name ?? title.split(':')[0];
+
+---
+<research-preview>
+  <div class="preview-space">
+    <div class="visual" style={comparison && `--limit: ${comparison.max_width}px`}>
+      {comparison ? (
+        <>
+          <div class="frame">
+            <div class="split" style={`--ratio: ${comparison.ratio}`}>
+              {[comparison.right, comparison.left].map(panel => (
+                <div class="panel" style={`--image: url("${panel.src}")`}>
+                  <img src={panel.src} alt={panel.label} draggable="false" loading="lazy" />
+                </div>
+              ))}
+              <div class="divider-line" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m9 8-4 4 4 4m6-8 4 4-4 4"/>
+                </svg>
+              </div>
+              <input type="range" min="0" max="100" value={comparison.position ?? 50}
+                aria-label={`${name}: ${comparison.left.label} and ${comparison.right.label}`}
+                aria-description={textInput?.value}
+                data-left={comparison.left.label} data-right={comparison.right.label} />
+            </div>
+          </div>
+          <div class="labels">
+            {[comparison.left, comparison.right].map(panel => (
+              <span>{panel.label}{metrics && <strong>{panel.storage} GB</strong>}</span>
+            ))}
+          </div>
+        </>
+      ) : (
+        <img src={visual.figure ?? image} width={width} height={height} loading="lazy" alt={alt} class="chart" />
+      )}
+    </div>
+  </div>
+  <button class="expand" type="button" aria-label={`Enlarge ${name} figure and view results`} aria-haspopup="dialog">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+    </svg>
+  </button>
+  <dialog aria-label={`${name} figure`} style={views && `--dialog-width: ${Math.max(500, visual.limit + 44)}px`}>
+    <div class="dialog-body">
+      <header><h3>{name}</h3><form method="dialog"><button aria-label="Close" autofocus>×</button></form></header>
+      {textInput && <p class="input-caption"><strong>{textInput.label}</strong> {textInput.value}</p>}
+      {views?.some(view => view.heatmap) && (
+        <p class="input-caption heatmap-caption" hidden><strong>Activation map</strong> <span></span></p>
+      )}
+      {(views || detail) && (
+        <div class:list={['choices', { views }]} role="group" aria-label={`${name} figure views`}>
+          <button type="button">{detail?.primary ?? 'Compare'}</button>
+          {views?.map(view => <button type="button" data-src={view.src} data-alt={view.alt} data-heatmap={view.heatmap} data-source={view.source}>{view.label}</button>)}
+          {detail && <button type="button">{detail.label}</button>}
+        </div>
+      )}
+
+      <div class="primary">
+        <div class:list={{ experiment: metrics || benchmark }}>
+          <div class="enlargement"></div>
+          {benchmark && (
+            <div class="metrics benchmark">
+              <strong>{benchmark.dataset}</strong>
+              <div class="metric-name">{benchmark.metric} · {benchmark.lower ? 'Lower' : 'Higher'} is better</div>
+              <div class="methods" role="group" aria-label={`${name} evaluation settings`}>
+                {benchmark.tests.map((test, i) => (
+                  <button type="button" aria-pressed={i === 0}>{test.label}</button>
+                ))}
+              </div>
+              <div aria-live="polite">
+                {benchmark.tests.map((test, i) => (
+                  <div class="scores" hidden={i !== 0}>
+                    {test.values.map((value, j) => (
+                      <>
+                        <div>{benchmark.methods[j]} <strong>{value.toFixed(benchmark.decimals ?? 2)}%</strong></div>
+                        <div class:list={['bar', { accuracy: j === 1 }]} aria-hidden="true">
+                          <span style={`width: ${100 * value / (benchmark.scale ?? 100)}%`} />
+                        </div>
+                      </>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {metrics && (
+            <div class="metrics">
+              <strong>ImageNet-1K · ViT-B</strong>
+              <div class="methods" role="group" aria-label="Training data">
+                {metrics.map((panel, i) => (
+                  <button type="button" aria-pressed={i === 1}>{panel.method}</button>
+                ))}
+              </div>
+              <div aria-live="polite">
+                {metrics.map((panel, i) => (
+                  <div class="scores" hidden={i === 0}>
+                    <div>Storage <strong>{panel.storage} GB</strong></div>
+                    <div class="bar"><span style={`width: ${100 * panel.storage / metrics[0].storage}%`} /></div>
+                    <div>Top-1 accuracy <strong>{panel.accuracy}%</strong></div>
+                    <div class="bar accuracy"><span style={`width: ${panel.accuracy}%`} /></div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+        <p>{comparison?.description ?? alt}</p>
+      </div>
+      {views && (
+        <div class="detail" hidden>
+          {metrics && <button type="button" class="zoom" aria-pressed="false">Zoom in</button>}
+          <div class:list={['gallery', { diagram: metrics }]} style={`--size: ${visual.limit}px`}>
+            <img src={views[0].src} alt={views[0].label} loading="lazy" />
+          </div>
+          <p>{visual.summary}</p>
+        </div>
+      )}
+      {detail && (
+        <div class="detail" hidden>
+          <div class="enlargement"><img class="chart" src={detail.image} alt={detail.alt} loading="lazy" /></div>
+          <p>{detail.alt}</p>
+        </div>
+      )}
+      <a href={paperUrl} target="_blank" rel="noopener noreferrer">Read paper{benchmark && ` · Table ${benchmark.table}`} ↗</a>
+    </div>
+  </dialog>
+</research-preview>
+
+<script>
+  class ResearchPreview extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector('dialog')!;
+      const space = this.querySelector<HTMLElement>('.preview-space')!;
+      const visual = this.querySelector<HTMLElement>('.visual')!;
+      const slider = this.querySelector('input');
+      const methods = dialog.querySelectorAll<HTMLButtonElement>('.methods button');
+      const scores = dialog.querySelectorAll<HTMLElement>('.scores');
+      methods.forEach((button, index) => {
+        button.onclick = () => {
+          methods.forEach((method, i) => {
+            method.setAttribute('aria-pressed', String(i === index));
+            scores[i].hidden = i !== index;
+          });
+        };
+      });
+      const choices = dialog.querySelector<HTMLElement>('.choices');
+      const zoom = dialog.querySelector<HTMLButtonElement>('.zoom');
+      if (zoom) {
+        zoom.onclick = () => {
+          const enlarged = zoom.getAttribute('aria-pressed') !== 'true';
+          zoom.setAttribute('aria-pressed', String(enlarged));
+          zoom.textContent = enlarged ? 'Fit to screen' : 'Zoom in';
+        };
+      }
+      if (choices) {
+        const gallery = dialog.querySelector<HTMLImageElement>('.gallery img');
+        const caption = dialog.querySelector<HTMLElement>('.input-caption');
+        const heatmap = dialog.querySelector<HTMLElement>('.heatmap-caption');
+        const buttons = choices.querySelectorAll('button');
+        const select = (index: number) => {
+          dialog.querySelector<HTMLElement>('.primary')!.hidden = index !== 0;
+          const selected = buttons[index];
+          if (caption && heatmap) {
+            const isMap = selected.hasAttribute('data-heatmap');
+            caption.hidden = isMap || selected.hasAttribute('data-source');
+            heatmap.hidden = !isMap;
+            heatmap.querySelector('span')!.textContent = selected.textContent;
+          }
+          if (gallery && selected.dataset.src) {
+            gallery.src = selected.dataset.src;
+            gallery.alt = selected.dataset.alt ?? (dialog.getAttribute('aria-label') + ' · ' + selected.textContent);
+            if (selected.dataset.alt) dialog.querySelector('.detail p')!.textContent = selected.dataset.alt;
+            gallery.parentElement!.scrollLeft = 0;
+          }
+          dialog.querySelector<HTMLElement>('.detail')!.hidden = index === 0;
+          buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+        };
+        buttons.forEach((button, i) => button.onclick = () => select(i));
+        const reset = () => select(0);
+        reset();
+        dialog.addEventListener('close', reset);
+      }
+      if (slider) {
+        const update = () => {
+          const value = slider.valueAsNumber;
+          visual.style.setProperty('--position', value + '%');
+          slider.setAttribute('aria-valuetext', `${slider.dataset.left} ${value}%, ${slider.dataset.right} ${100-value}%`);
+        };
+        slider.oninput = update;
+        update();
+        if (slider === document.querySelector('research-preview .split input') &&
+            matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+          const observer = new IntersectionObserver(([entry]) => {
+            if (entry.intersectionRatio < .7) return;
+            observer.disconnect();
+            visual.classList.add('hint');
+          }, { threshold: .7 });
+          observer.observe(slider);
+          const cancelHint = () => {
+            observer.disconnect();
+            visual.classList.remove('hint');
+          };
+          for (const event of ['pointerdown', 'focusin', 'input', 'click']) {
+            this.addEventListener(event, cancelHint, { once: true });
+          }
+        }
+      }
+      this.querySelector<HTMLButtonElement>('.expand')!.onclick = () => {
+        space.style.height = space.offsetHeight + 'px';
+        dialog.querySelector('.enlargement')!.append(visual);
+        dialog.showModal();
+        if (slider?.offsetWidth) slider.focus({ preventScroll: true });
+      };
+      dialog.onclose = () => {
+        if (zoom?.getAttribute('aria-pressed') === 'true') zoom.click();
+        space.append(visual);
+        space.style.height = '';
+      };
+      dialog.onclick = event => {
+        if (event.target === dialog) dialog.close();
+      };
+    }
+  }
+  customElements.define('research-preview', ResearchPreview);
+</script>
+
+<style>
+  research-preview { display: block; position: relative; width: 100%; }
+  @media (min-width: 768px) { research-preview { width: 12rem; } }
+  .gallery { display: grid; place-items: center; }
+  .gallery img { width: 100%; height: 100%; min-height: 0; object-fit: contain; border-radius: 7px; }
+  dialog:has(.gallery) { width: min(94vw, var(--dialog-width)); }
+  dialog .gallery { height: min(46dvh, var(--size), 90vw); grid-template-rows: 100%; }
+  dialog .gallery img { max-width: var(--size); }
+  .views.choices { flex-wrap: wrap; gap: 0 14px; }
+  @media (max-width: 480px) {
+    .views.choices { gap: 0 8px; }
+    .views.choices button { font-size: 13px; }
+    .dialog-body h3 { font-size: 1.35rem; }
+  }
+  .visual { --split: var(--position, 50%); }
+  @property --slider-nudge {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
+  }
+  .hint .split {
+    --split: calc(var(--position) + var(--slider-nudge, 0%));
+    animation: compare-hint 1.15s ease-in-out .25s;
+  }
+  @keyframes compare-hint {
+    32% { --slider-nudge: 8%; }
+    70% { --slider-nudge: -5%; }
+  }
+  .preview-space .frame { padding: 4px; }
+  .preview-space .split {
+    aspect-ratio: 1;
+    border-radius: 11px;
+    box-shadow: 0 3px 9px #54382c29, 0 0 0 1px #6e45311a;
+  }
+  /* Keep the published panel geometry inside a square thumbnail. */
+  .preview-space .panel { display: grid; align-items: center; }
+  .preview-space .panel::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    background: var(--image) center / cover;
+    filter: blur(10px);
+    opacity: .4;
+  }
+  .preview-space .panel img { position: relative; height: auto; aspect-ratio: var(--ratio); }
+  .preview-space .labels { margin: 3px 4px 0; }
+  .split { position: relative; aspect-ratio: var(--ratio); width: 100%; margin: auto; border-radius: 8px; overflow: hidden; }
+  .panel, .split input { position: absolute; inset: 0; overflow: hidden; }
+  .panel img { width: 100%; height: 100%; }
+  .panel + .panel { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+  .split input { appearance: none; width: 100%; height: 100%; margin: 0; cursor: ew-resize; opacity: 0; touch-action: pan-y; }
+  .split input::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; }
+  .split input::-moz-range-thumb { width: 1px; border: none; }
+  .split:has(input:focus-visible), button:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 3px; }
+  .divider-line { position: absolute; inset-block: 0; left: var(--split); width: 2px; transform: translateX(-50%); background: white; box-shadow: 0 0 3px #35242050; }
+  .divider-line svg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 26px; height: 26px; padding: 3px; border-radius: 50%; background: #fffaf3; color: #78394c; box-shadow: 0 2px 6px #291e1b45; }
+  .labels { display: flex; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--muted-color); margin-top: 5px; }
+  .labels span:last-child { text-align: right; }
+  .labels strong { display: block; color: var(--text-color); font-size: 1.12em; }
+  .labels span:last-child strong { color: var(--accent-color); }
+  dialog .gallery.diagram { display: block; height: auto; overflow-x: auto; }
+  .experiment { display: grid; grid-template-columns: 214px 1fr; gap: 30px; align-items: center; max-width: 630px; margin: auto; }
+  dialog:has(.experiment) { width: min(94vw, 700px); }
+  dialog:has(.diagram) { width: min(94vw, 804px); }
+  .metrics { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .metric-name { color: var(--muted-color); font-size: 13px; }
+  .benchmark .methods button { width: auto; flex: 1; font-size: 13px; padding: 0 4px; line-height: 1.15; }
+  .benchmark .bar:not(.accuracy) span { background: var(--muted-color); }
+  .benchmark .accuracy span { background: var(--accent-color); }
+  .scores > div { gap: 6px; }
+  @media (max-width: 380px) {
+    .benchmark .methods button { font-size: 12px; }
+  }
+  .methods, .scores > div { display: flex; justify-content: space-between; align-items: center; }
+  .methods { margin: 9px 0 14px; border-radius: 24px; background: var(--surface-color); padding: 3px; }
+  .methods button { width: 50%; border-radius: inherit; }
+  .methods button[aria-pressed="true"] { background: var(--bg-color); color: var(--accent-color); font-weight: 700; }
+  .bar { height: 7px; background: var(--border-color); border-radius: 6px; margin: 4px 0 12px; }
+  .bar span { height: 100%; min-width: 2px; border-radius: inherit; background: var(--accent-color); }
+  .accuracy span { background: #74905d; }
+  @media (max-width: 640px) {
+    .experiment { grid-template-columns: 1fr; gap: 10px; }
+    .experiment .visual { max-width: min(23dvh, 190px, var(--limit)) !important; }
+  }
+  .preview-space .chart { padding-top: 24px; background: transparent; }
+  .chart { width: 100%; height: auto; background: white; border-radius: 6px; }
+  button { display: grid; place-items: center; width: 44px; height: 44px; }
+  .expand { position: absolute; right: -1px; top: -1px; align-items: start; justify-items: end; padding: 9px; }
+  .expand svg { background: #fffaf3ed; color: #78394c; width: 23px; height: 23px; border-radius: 6px; padding: 4px; }
+  dialog { width: min(92vw, 560px); max-height: 94dvh; margin: auto; border-radius: 16px; background: var(--bg-color); color: var(--text-color); }
+  dialog::backdrop { background: #1a1311ac; }
+  .dialog-body { padding: 12px 22px 20px; }
+  header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  header button { font-size: 25px; color: var(--accent-color); border-radius: 50%; background: var(--surface-color); }
+  header button:hover, .expand:is(:hover,:focus-visible) svg { color: var(--accent-ink); background: var(--accent-color); }
+  .methods button:not([aria-pressed="true"]):hover, .choices button:hover { color: var(--accent-color); }
+  .expand svg, header button { transition: background-color .16s, color .16s; }
+  h3 { font: 400 1.7rem 'DM Serif Text', Georgia, serif; }
+  dialog .divider-line svg { width: 34px; height: 34px; padding: 6px; }
+  dialog .visual:has(.split) { max-width: min(52dvh, var(--limit)); margin: auto; }
+  .choices { display: flex; justify-content: center; gap: 12px; margin-bottom: 14px; }
+  .choices button { width: auto; font-size: 14px; border-bottom: 2px solid transparent; }
+  .choices button[aria-pressed="true"] { color: var(--accent-color); border-color: currentColor; font-weight: 600; }
+
+  .enlargement { overflow-x: auto; }
+  .enlargement:has(.split) { overflow: visible; }
+  dialog .chart { height: auto; margin: auto; }
+  .zoom { display: none; width: auto; margin: auto; color: var(--accent-color); }
+  @media (max-width: 840px) {
+    .zoom { display: block; }
+
+    .zoom[aria-pressed="true"] + .diagram img { min-width: 760px; }
+  }
+  .detail .chart { max-width: 482px; }
+
+  dialog .labels { font-size: 14px; }
+  dialog p { margin: 16px 0 10px; }
+  dialog .input-caption { text-wrap: balance; margin: 0 0 14px; font-size: .95rem; }
+  .input-caption strong { color: var(--accent-color); margin-right: .35rem; font-size: .85em; }
+  dialog a { display: inline-flex; min-height: 44px; align-items: center; padding: 0 1rem; border-radius: 10px; color: var(--accent-color); border: 1px solid var(--accent-underline-color); font-weight: 600; }
+  dialog a:hover { background: var(--surface-color); border-color: currentColor; }
+  @media (max-width: 380px) { .preview-space .labels { font-size: 10px; margin-inline: 0; letter-spacing: -.02em; gap: 2px; } }
+</style>

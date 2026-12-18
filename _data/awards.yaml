@@ -1,0 +1,17 @@
+awards:
+  - date: "2025.06"
+    icon: review
+    text: "Outstanding Reviewer"
+    meta: "CVPR 2025"
+    detail: "711 of 12,593 reviewers"
+
+talks:
+  - date: "2024.08"
+    text: "Doctoral Colloquium"
+    id: kccv-2024
+    conference: KCCV
+    meta: "Korean Conference on Computer Vision"
+  - date: "2022.08"
+    text: "Threshold Matters in WSSS"
+    conference: KCCV
+    meta: "Korean Conference on Computer Vision"

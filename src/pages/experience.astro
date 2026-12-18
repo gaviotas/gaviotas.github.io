@@ -1,0 +1,155 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DateStamp from "../components/DateStamp.astro";
+import { experiences, papers } from "../lib/data";
+
+const sections = [
+  { category: "work", heading: "h1", entry: "h2", label: "Professional" },
+  { category: "school", heading: "h2", entry: "h3", label: "Education" },
+  { category: "research", heading: "h2", entry: "h3", label: "Research Experience" },
+] as const;
+---
+
+<BaseLayout title="Experience" sideBarActiveItemID="experience">
+  <div class="experience">
+    {sections.map(({category, heading: Heading, entry: Entry, label}) => (
+      <section>
+        <Heading class={category === "work" ? "page-title" : "section-title"}>
+          {label}{category === "work" && <em> Experience</em>}
+        </Heading>
+        <ol class="timeline">
+          {experiences.filter(item => item.category === category).map(item => {
+            const current = item.end === "present";
+            const paper = item.paper && papers.find(p => p.title.startsWith(item.paper + ": "));
+            return (
+              <li class:list={["position", {current}]}>
+                <div class="dates">
+                  <DateStamp value={item.start} /> – {current ? <span>Present</span> : <DateStamp value={item.end} />}
+                </div>
+                <div class="identity">
+                  <Entry>{item.place}</Entry>
+                  <p class="role">{item.title}{item.unit && <> · {item.unit}</>}</p>
+                  {item.former_name && <p class="former">Formerly {item.former_name}</p>}
+                </div>
+                <img class:list={["logo", {seal: category !== "work"}]} src={item.logo} alt="" width={item.logo_width} height={item.logo_height} />
+                <div class="details">
+                  {item.subtitle && <p>{item.subtitle}</p>}
+                  {item.note && <p class="note" set:html={item.note.replace(/<a /g, '<a class="link" ')} />}
+                  {item.keywords && <ul class="research-keywords" aria-label="Research topics">
+                    {item.keywords.map((keyword: string) => <li class="research-keyword">{keyword}</li>)}
+                  </ul>}
+                  {item.links && <div class="related">
+                    {item.links.map(link => <a class="paper" href={link.href}>{link.label} <span aria-hidden="true">→</span></a>)}
+                  </div>}
+                  {paper && <a class="paper" href={paper.paper_pdf} target="_blank" rel="noopener noreferrer">
+                    {item.paper} · ECCV 2024 <span aria-hidden="true">↗</span>
+                  </a>}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<script>
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  if (motion.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: .15 });
+    document.querySelectorAll('.position').forEach(row => {
+      row.classList.add('pending');
+      observer.observe(row);
+    });
+  }
+</script>
+
+<style>
+  .experience { width: min(51rem, 100%); --date-width: 12rem; }
+  @media (min-width: 768px) { .experience { width: min(51rem, 85vw); } }
+  @media (min-width: 1024px) { .experience { width: min(51rem, 62vw); } }
+  .page-title em { color: var(--accent-color); }
+  .section-title { font-size: 2.22rem; line-height: 1.2; margin-top: 2.75rem; }
+  .timeline {
+    margin-top: 1.25rem;
+    border-top: 3px double color-mix(in srgb, var(--border-color), var(--accent-color) 40%);
+  }
+  .position {
+    display: grid;
+    column-gap: 1.7rem;
+    padding: 1.5rem 0;
+    align-items: start;
+  }
+  .position {
+    position: relative;
+    grid-template-columns: var(--date-width) minmax(0,1fr) 5.5rem;
+    grid-template-areas: "dates identity logo" ". details details";
+  }
+  .position::before, .position:not(:last-child)::after {
+    content: ""; position: absolute; left: var(--date-width); top: 2.33rem;
+    transform: translateX(-50%);
+  }
+  .position::before { width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent-underline-color); z-index: 1; }
+  .position:not(:last-child)::after { width: 1px; height: 100%; background: var(--border-color); }
+  .current::before { background: var(--affiliation-color); box-shadow: 0 0 0 4px var(--affiliation-background); }
+  .position:not(.current):is(:hover, :focus-within)::before {
+    background: var(--accent-color);
+    box-shadow: 0 0 0 4px var(--surface-color);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .position.pending::after { transform-origin: top; transform: translateX(-50%) scaleY(0); }
+    .position.pending.revealed::after { transform: translateX(-50%) scaleY(1); transition: transform .8s ease-out; }
+    .current::before { animation: pulse 2.4s ease-out 2; }
+    .current:is(:hover, :focus-within)::before { animation: none; }
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--affiliation-color) 40%, transparent); }
+    75% { box-shadow: 0 0 0 10px transparent; }
+  }
+  .related { display: flex; gap: 0 1.3rem; flex-wrap: wrap; margin-bottom: -.7rem; }
+  .related .paper { margin-bottom: 0; }
+  .dates { color: var(--muted-color); font-size: .93rem; font-weight: 500; padding-top: .23rem; }
+  .dates { grid-area: dates; font-variant-numeric: tabular-nums; }
+  .current .dates span { color: var(--affiliation-color); font-weight: 650; }
+  .identity { grid-area: identity; }
+  .identity :is(h2,h3) { font: 400 1.4rem/1.25 'DM Serif Text', Georgia, serif; color: var(--heading-color); letter-spacing: -.01em; }
+  .role { font-weight: 600; margin-top: .25rem; }
+  .former, .note { font-size: .93rem; color: var(--muted-color); }
+  .details { grid-area: details; line-height: 1.6; text-wrap: pretty; }
+  .details p { margin-top: .5rem; }
+  .note :global(a) { white-space: nowrap; }
+  .paper { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; margin-bottom: -.7rem; color: var(--accent-color); font-weight: 600; }
+  .paper:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+  .logo { grid-area: logo; justify-self: end; width: 100%; height: auto; margin-top: .35rem; filter: saturate(.54); transition: filter .25s; }
+  .seal { width: 2.35rem; margin-top: 0; }
+  .position:is(:hover,:focus-within) .logo { filter: none; }
+  :global([data-theme="profile-dark"]) .logo { filter: brightness(1.9) saturate(.6); }
+  :global([data-theme="profile-dark"]) .position:is(:hover,:focus-within) .logo { filter: brightness(1.7); }
+  :global([data-theme="profile-dark"]) .position .logo[src$="samsung-blue.svg"] { filter: brightness(0) invert(.88); }
+  @media (max-width: 639px) {
+    .experience { --date-width: .35rem; }
+    .page-title { font-size: clamp(1.8rem, 7.8vw, 2.2rem); }
+    .section-title { font-size: 1.83rem; margin-top: 2.3rem; }
+    .position {
+      grid-template-areas: "dates logo" "identity identity" "details details";
+      grid-template-columns: 1fr 4.7rem;
+      column-gap: .35rem;
+      padding: 1.35rem 0 1.35rem 1.65rem;
+    }
+    .position::before, .position:not(:last-child)::after { top: 1.75rem; }
+    .identity { margin-top: .35rem; }
+    .dates { font-size: .86rem; padding-top: 0; }
+    .logo { margin: 0; align-self: center; }
+    .seal { width: 1.9rem; }
+    .identity :is(h2,h3) { font-size: 1.27rem; }
+    .details, .role { font-size: .95rem; }
+    .related { font-size: .94rem; gap: 0 1rem; }
+  }
+</style>

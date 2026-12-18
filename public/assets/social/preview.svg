@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Minhyun Lee — Learning from Imperfect Data</title>
+  <desc id="desc">AI Researcher and Staff Engineer at Samsung Electronics.</desc>
+  <style>
+    @font-face { font-family: 'DM Serif Text'; src: url('../fonts/dm-serif-text.ttf'); }
+    @font-face { font-family: 'DM Sans'; src: url('../fonts/dm-sans.ttf'); font-weight: 100 1000; }
+    text { font-family: 'DM Sans', sans-serif; }
+    .headline { font-family: 'DM Serif Text', Georgia, serif; font-size: 100px; }
+  </style>
+  <rect width="1200" height="630" fill="#fffaf3"/>
+  <text x="76" y="103" font-size="38" font-weight="600" fill="#99465c">Minhyun Lee</text>
+  <g class="headline" fill="#382c2b">
+    <text class="headline" x="70" y="234">Learning from</text>
+    <text class="headline" x="70" y="339">Imperfect Data</text>
+  </g>
+  <g transform="translate(880 127) scale(4.6) rotate(-7 20 20)">
+    <rect x="3" y="4" width="34" height="32" rx="3" fill="#fff6e8" stroke="#bca599" stroke-width=".5"/>
+    <rect x="6" y="7" width="28" height="23" rx="1" fill="#efe2cf"/>
+    <circle cx="26" cy="13" r="3" fill="#ce805f"/>
+    <path d="M6 23q7-12 14-4t14-1v12H6Z" fill="#a6b79a"/>
+    <path d="M6 27q8 0 15-5t13 1v7H6Z" fill="#6e8977"/>
+  </g>
+  <text x="76" y="405" font-size="26" fill="#75635d">Visual learning · Limited supervision · Compact representations</text>
+  <path d="M76 463H1124" stroke="#e6d6c9" stroke-width="2"/>
+  <text x="76" y="523" font-size="30" font-weight="600" fill="#504340">AI Researcher · Staff Engineer</text>
+  <text x="76" y="568" font-size="27" fill="#504340">Samsung Electronics</text>
+  <text x="1124" y="568" text-anchor="end" font-size="25" fill="#99465c">gaviotas.github.io</text>
+</svg>

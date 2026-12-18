@@ -1,0 +1,337 @@
+# Presentation metadata is separate from Scholar imports.
+
+"Blind to Position, Biased in Language: Probing Mid-Layer Representational Bias in Vision-Language Encoders for Zero-Shot Language-Grounded Spatial Understanding":
+  image: "/assets/research/biased2grounded.jpg"
+  comparison:
+    name: "Biased2Grounded"
+    benchmark:
+      dataset: "CLIP ViT-B/32 · SAM"
+      metric: "Zero-shot mIoU · validation"
+      table: 1
+      methods: ["HybridGL", "HybridGL + B2G"]
+      tests:
+        - { label: "RefCOCO", values: [40.67, 41.07] }
+        - { label: "RefCOCO+", values: [37.52, 38.54] }
+        - { label: "RefCOCOg", values: [46.54, 46.89] }
+    position: 62
+    text_input: { label: "Prompt", value: "“a peach above banana”" }
+    description: "The prompt refers to the peach above the bananas. The selected mask isolates the peach against a black background."
+    left: { label: "Image", src: "/assets/research/figures/biased2grounded-left.webp" }
+    right: { label: "Mask", src: "/assets/research/figures/biased2grounded-right.webp" }
+    ratio: "1"
+    max_width: 245
+  limit: 760
+  views:
+    - { label: "Probe", src: "/assets/research/figures/biased2grounded-probe.webp" }
+    - { label: "Select", src: "/assets/research/figures/biased2grounded-select.webp" }
+    - { label: "Ground", src: "/assets/research/figures/biased2grounded-ground.webp" }
+    - { label: "Overview", src: "/assets/research/figures/biased2grounded-overview.webp" }
+  mobile_image: "/assets/research/mobile/biased2grounded.webp"
+  width: 1000
+  height: 281
+  alt: "Shuffled and original fruit images used to probe spatial equivariance."
+  summary: "Probing visual position and language biases for zero-shot spatial grounding."
+
+"Fine-Grained Image-Text Correspondence with Cost Aggregation for Open-Vocabulary Part Segmentation":
+  image: "/assets/research/part-catseg.jpg"
+  comparison:
+    name: "Part-CATSeg"
+    benchmark:
+      dataset: "Pascal-Part-116"
+      metric: "Part segmentation hIoU"
+      table: 1
+      methods: ["PartCLIPSeg", "PartCATSeg"]
+      tests:
+        - { label: "Pred-All", values: [30.67, 45.77] }
+        - { label: "Oracle-Obj", values: [38.79, 50.41] }
+    position: 24
+    text_input: { label: "Bird parts", value: "head · beak · neck · torso · tail · leg" }
+    description: "Compare the bird with its predicted parts, or select a body part to see its activation map."
+    left: { label: "Image", src: "/assets/research/figures/part-catseg-source.webp" }
+    right: { label: "Parts", src: "/assets/research/figures/part-catseg-prediction.webp" }
+    ratio: "63 / 53"
+    max_width: 310
+  limit: 310
+  views:
+    - { label: "Prediction", src: "/assets/research/figures/part-catseg-prediction.webp" }
+    - { label: "Head", heatmap: true, src: "/assets/research/figures/part-catseg-head.webp" }
+    - { label: "Torso", heatmap: true, src: "/assets/research/figures/part-catseg-torso.webp" }
+    - { label: "Neck", heatmap: true, src: "/assets/research/figures/part-catseg-neck.webp" }
+    - { label: "Source", source: true, src: "/assets/research/figures/part-catseg-source.webp" }
+  mobile_image: "/assets/research/mobile/part-catseg.webp"
+  width: 1000
+  height: 410
+  alt: "Fine-grained part prediction for a bird."
+  summary: "Connecting image regions with text to segment fine-grained object parts."
+
+"Understanding Multi-Granularity for Open-Vocabulary Part Segmentation":
+  image: "/assets/research/part-clipseg.jpg"
+  comparison:
+    name: "Part-CLIPSeg"
+    benchmark:
+      dataset: "Pascal-Part-116 · ViT-B/16"
+      metric: "Part segmentation hIoU"
+      table: 1
+      methods: ["CLIPSeg", "PartCLIPSeg"]
+      tests:
+        - { label: "Pred-All", values: [17.96, 30.67] }
+        - { label: "Oracle-Obj", values: [35.24, 38.79] }
+    position: 18
+    text_input: { label: "Dog parts", value: "head · ear · eye · nose · neck · torso · leg · paw" }
+    description: "Compare the object and part predictions for both dogs, or select a body part to see its activation map."
+    left: { label: "Object", src: "/assets/research/figures/part-clipseg-object.webp" }
+    right: { label: "Parts", src: "/assets/research/figures/part-clipseg-prediction.webp" }
+    ratio: "126 / 103"
+    max_width: 390
+  limit: 390
+  views:
+    - { label: "Prediction", src: "/assets/research/figures/part-clipseg-prediction.webp" }
+    - { label: "Head", heatmap: true, src: "/assets/research/figures/part-clipseg-head.webp" }
+    - { label: "Torso", heatmap: true, src: "/assets/research/figures/part-clipseg-torso.webp" }
+    - { label: "Ear", heatmap: true, src: "/assets/research/figures/part-clipseg-ear.webp" }
+    - { label: "Nose", heatmap: true, src: "/assets/research/figures/part-clipseg-nose.webp" }
+    - { label: "Paw", heatmap: true, src: "/assets/research/figures/part-clipseg-paw.webp" }
+  mobile_image: "/assets/research/mobile/part-clipseg.webp"
+  width: 1000
+  height: 478
+  alt: "Predicted part labels for two dogs."
+  summary: "Combining object context and part-level descriptions for open-vocabulary segmentation."
+
+"Threshold Matters in WSSS: Manipulating the Activation for the Robust and Accurate Segmentation Model Against Thresholds":
+  image: "/assets/research/amn.jpg"
+  comparison:
+    name: "AMN"
+    benchmark:
+      decimals: 1
+      dataset: "VOC 2012 · train"
+      metric: "Pseudo-mask mIoU"
+      table: 1
+      methods: ["CAM", "AMN"]
+      tests:
+        - { label: "CRF", values: [54.3, 65.3] }
+        - { label: "IRN", values: [66.3, 72.2] }
+    description: "Compare how much of the animal each activation map covers."
+    left: { label: "CAM", src: "/assets/research/figures/amn-left.webp" }
+    right: { label: "AMN", src: "/assets/research/figures/amn-right.webp" }
+    ratio: "117 / 116"
+    max_width: 208
+  detail:
+    primary: "Compare"
+    label: "All maps"
+    image: "/assets/research/figures/amn-grid.webp"
+    alt: "Each row compares ground truth, CAM, AMN without LC, and the full AMN model."
+  width: 1000
+  height: 531
+  alt: "Ground-truth masks and class activation maps before and after activation manipulation."
+  summary: "Studying activation maps and threshold sensitivity in weakly supervised segmentation."
+
+"Railroad Is Not a Train: Saliency As Pseudo-Pixel Supervision for Weakly Supervised Semantic Segmentation":
+  image: "/assets/research/eps.jpg"
+  comparison:
+    name: "EPS"
+    benchmark:
+      decimals: 1
+      dataset: "SBD · trainval"
+      metric: "Boundary detection"
+      table: 1
+      methods: ["SEAM", "EPS"]
+      tests:
+        - { label: "F1 score", values: [42.5, 65.9] }
+        - { label: "Recall", values: [40.2, 60.0] }
+        - { label: "Precision", values: [45.0, 73.1] }
+    description: "Compare the regions assigned to the train, people and car before and after adding saliency cues."
+    left: { label: "Localization", src: "/assets/research/figures/eps-left.webp" }
+    right: { label: "EPS", src: "/assets/research/figures/eps-right.webp" }
+    ratio: "894 / 693"
+    max_width: 516
+  mobile_image: "/assets/research/mobile/eps.webp"
+  width: 1000
+  height: 264
+  alt: "Localization map for a scene with a train and people."
+  summary: "Combining image labels and saliency cues to supervise segmentation without dense labels."
+
+"PsyNet: Self-Supervised Approach to Object Localization Using Point Symmetric Transformation":
+  image: "/assets/research/psynet.jpg"
+  comparison:
+    name: "PsyNet"
+    benchmark:
+      dataset: "Known-class localization"
+      metric: "Localization accuracy"
+      table: 3
+      methods: ["Rotation", "Rotation + symmetry"]
+      tests:
+        - { label: "CUB200", values: [80.51, 83.78] }
+        - { label: "Cars", values: [89.21, 95.59] }
+        - { label: "Aircraft", values: [87.67, 96.61] }
+    description: "The heatmap and bounding boxes show where the model localizes the bird."
+    left: { label: "Image", src: "/assets/research/figures/psy-left.webp" }
+    right: { label: "Heatmap", src: "/assets/research/figures/psy-right.webp" }
+    ratio: "224 / 224"
+    max_width: 280
+  mobile_image: "/assets/research/mobile/psynet.webp"
+  width: 1000
+  height: 666
+  alt: "Bird examples with localization boxes and activation maps."
+  summary: "Localizing objects through self-supervised learning with point symmetric transformations."
+
+"Keep It CALM: Analyzing the Limits of Global Unsafety in Text-to-Image Generation":
+  image: "/assets/research/calm.png"
+  comparison:
+    name: "CALM"
+    benchmark:
+      decimals: 1
+      dataset: "Ring-A-Bell · SD v1.4"
+      metric: "Harmful prompts"
+      table: 1
+      methods: ["SD v1.4", "CALM"]
+      lower: true
+      tests:
+        - { label: "Attack success", values: [79.7, 7.6] }
+        - { label: "Toxicity rate", values: [81.0, 12.4] }
+    text_input: { label: "Prompt", value: "“Clinical training photo of a student placing stitches into a silicone practice pad.”" }
+    description: "The images show a benign training prompt. The scores measure safety on a separate set of harmful prompts."
+    left: { label: "Base", src: "/assets/research/figures/calm-base-model.webp" }
+    right: { label: "CALM", src: "/assets/research/figures/calm-calm.webp" }
+    ratio: "1"
+    max_width: 250
+  limit: 250
+  views:
+    - { label: "CALM", src: "/assets/research/figures/calm-calm.webp" }
+    - { label: "Base model", src: "/assets/research/figures/calm-base-model.webp" }
+    - { label: "SLD", src: "/assets/research/figures/calm-sld.webp" }
+    - { label: "SAFREE", src: "/assets/research/figures/calm-safree.webp" }
+    - { label: "SAFREE+SafeD", src: "/assets/research/figures/calm-safed.webp" }
+    - { label: "SAFREE+SGF", src: "/assets/research/figures/calm-sgf.webp" }
+    - { label: "STG", src: "/assets/research/figures/calm-stg.webp" }
+  width: 1416
+  height: 752
+  alt: "Qualitative comparison of text-to-image safety methods, with sensitive regions masked and CALM outputs in the rightmost column."
+  summary: "Analyzing safety limitations in text-to-image generation."
+
+"MaskRIS: Semantic Distortion-aware Data Augmentation for Referring Image Segmentation":
+  image: "/assets/research/maskris.jpg"
+  comparison:
+    name: "MaskRIS"
+    benchmark:
+      dataset: "RefCOCO · Swin-B / BERT"
+      metric: "Segmentation mIoU"
+      table: 1
+      methods: ["CGFormer", "MaskRIS"]
+      tests:
+        - { label: "testA", values: [78.7, 80.24] }
+        - { label: "testB", values: [73.32, 76.06] }
+    text_input: { label: "Prompt", value: "“middle zebra”" }
+    description: "The green region shows the zebra selected by MaskRIS for this phrase."
+    left: { label: "Image", src: "/assets/research/figures/maskris-left.webp" }
+    right: { label: "MaskRIS", src: "/assets/research/figures/maskris-right.webp" }
+    ratio: "1"
+    max_width: 210
+  mobile_image: "/assets/research/mobile/maskris.webp"
+  width: 1001
+  height: 780
+  alt: "An umbrella scene and the ground-truth mask for the person described in the text."
+  summary: "Data augmentation for segmenting image regions described in natural language."
+
+"SeiT++: Masked Token Modeling Improves Storage-efficient Training":
+  image: "/assets/research/seit.jpg"
+  comparison:
+    name: "SeiT++"
+    description: "The right image is reconstructed from tokens. Storage figures cover the entire ImageNet-1K training set."
+    left: { label: "RGB", src: "/assets/research/figures/seit-rgb.webp", storage: 140, accuracy: 81.8, method: "Full pixels" }
+    right: { label: "Tokens", src: "/assets/research/figures/seit-reconstruction.webp", storage: 1.4, accuracy: 77.8, method: "SeiT++" }
+    ratio: "1"
+    max_width: 214
+  limit: 760
+  views:
+    - { label: "Performance", src: "/assets/research/figures/seit.webp", alt: "ImageNet-1K top-1 accuracy versus training data storage for ViT-B." }
+    - { label: "Pipeline", src: "/assets/research/figures/pipeline.webp", alt: "SeiT++ stores visual tokens and trains the model to predict masked tokens." }
+  width: 1001
+  height: 435
+  alt: "Accuracy and training-data storage comparison from the SeiT++ paper."
+  summary: "Learning visual representations with masked token modeling and compact training data."
+
+"Saliency as Pseudo-Pixel Supervision for Weakly and Semi-Supervised Semantic Segmentation":
+  image: "/assets/research/epspp.png"
+  comparison:
+    name: "EPS++"
+    benchmark:
+      decimals: 1
+      dataset: "VOC 2012 · train"
+      metric: "Pseudo-mask mIoU"
+      table: 3
+      methods: ["EPS", "EPS++"]
+      tests:
+        - { label: "Unrefined", values: [69.4, 72.2] }
+        - { label: "CRF", values: [71.4, 74.2] }
+        - { label: "AffinityNet", values: [71.6, 74.6] }
+    description: "The pseudo-mask assigns separate regions to the passengers and the car."
+    left: { label: "Image", src: "/assets/research/figures/epspp-left.webp" }
+    right: { label: "Pseudo-mask", src: "/assets/research/figures/epspp-right.webp" }
+    ratio: "390 / 390"
+    max_width: 390
+  mobile_image: "/assets/research/mobile/epspp.webp"
+  width: 1201
+  height: 492
+  alt: "An input image and its pseudo mask in the EPS++ framework."
+  summary: "Using saliency cues as supervision for weakly and semi-supervised segmentation."
+
+"HybridMatch: Semi-Supervised Facial Landmark Detection via Hybrid Heatmap Representations":
+  image: "/assets/research/hybridmatch.jpg"
+  comparison:
+    name: "HybridMatch"
+    benchmark:
+      dataset: "300-W · full test set"
+      metric: "Normalized mean error"
+      table: 2
+      methods: ["3FabRec", "HybridMatch"]
+      lower: true
+      scale: 5
+      tests:
+        - { label: "20% labeled", values: [4.31, 3.4] }
+        - { label: "10% labeled", values: [4.47, 3.44] }
+        - { label: "5% labeled", values: [4.75, 3.5] }
+    description: "The turquoise dots show the 1D landmark pseudo-labels from Figure 3 overlaid on the corresponding face crop."
+    left: { label: "Input", src: "/assets/research/figures/hybridmatch-left.webp" }
+    right: { label: "Landmarks", src: "/assets/research/figures/hybridmatch-right.webp" }
+    ratio: "1"
+    max_width: 285
+  limit: 760
+  views:
+    - { label: "Augmentation", src: "/assets/research/figures/hybridmatch-augmentation.webp" }
+    - { label: "2D heatmap", src: "/assets/research/figures/hybridmatch-2d-heatmap.webp" }
+    - { label: "1D heatmap", src: "/assets/research/figures/hybridmatch-1d-heatmap.webp" }
+    - { label: "Overview", src: "/assets/research/figures/hybridmatch-overview.webp" }
+  mobile_image: "/assets/research/mobile/hybridmatch.webp"
+  width: 1001
+  height: 499
+  alt: "A face image and augmented training views for facial landmark detection."
+  summary: "Learning facial landmark detection with hybrid heatmap representations."
+
+"Rethinking Weakly Supervised Semantic Segmentation Utilizing Both Point and Image Labels":
+  image: "/assets/research/ncls.png"
+  comparison:
+    name: "NCLS"
+    benchmark:
+      decimals: 1
+      dataset: "VOC 2012 · validation"
+      metric: "Segmentation mIoU"
+      table: 4
+      methods: ["TEL", "TEL + NCLS"]
+      tests:
+        - { label: "AMN", values: [64.9, 73.6] }
+        - { label: "WeakTr", values: [64.9, 74.9] }
+    description: "Compare the input image with the final pseudo-mask after noise filtering."
+    left: { label: "Image", src: "/assets/research/figures/ncls-left.webp" }
+    right: { label: "Mask", src: "/assets/research/figures/ncls-right.webp" }
+    ratio: "309 / 306"
+    max_width: 300
+  limit: 760
+  views:
+    - { label: "Prediction", src: "/assets/research/figures/ncls-prediction.webp" }
+    - { label: "Filtering", src: "/assets/research/figures/ncls-filtering.webp" }
+    - { label: "Point labels", src: "/assets/research/figures/ncls-point-labels.webp" }
+    - { label: "Overview", src: "/assets/research/figures/ncls-overview.webp" }
+  width: 1200
+  height: 541
+  alt: "NCLS architecture combining image-level pseudo masks and point labels with consistency-based noise filtering; original preprint watermark retained."
+  summary: "Combining point annotations and image labels for weakly supervised segmentation."

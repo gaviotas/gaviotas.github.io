@@ -1,0 +1,103 @@
+<button class="wafer" type="button" aria-label="Silicon wafer animation" aria-pressed="false" disabled>
+  <canvas width="144" height="144" aria-hidden="true"></canvas>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.wafer')!;
+  const canvas = button.querySelector('canvas')!;
+  const context = canvas.getContext('2d')!;
+  const frame = context.createImageData(canvas.width, canvas.height);
+  const pixels = new Uint32Array(frame.data.buffer);
+  const palette = ['564053','845269','b26b78','d89888','f4c88c','fbe4b2','c9ce9e','88b49f',
+    '639796','637993','776789','af8191','d89888','f2b984','ffe8ba','51353b','fffadd','c68854','e2c598','302840'];
+  const colors = palette.map(hex => {
+    const rgba = [...hex.matchAll(/../g)].map(([pair]) => parseInt(pair, 16));
+    return new Uint32Array(new Uint8Array([...rgba, 255]).buffer)[0];
+  });
+  const [edge, highlight, brass, sand, shadow] = colors.slice(15);
+
+  // Project the tilted wafer once. Only the surface pattern moves.
+  const surface = [];
+  const tilt = -.29;
+  for (let y = -56; y <= 58; y++) {
+    for (let x = -56; x <= 56; x++) {
+      const u = x * Math.cos(tilt) + y * Math.sin(tilt);
+      const v = (y * Math.cos(tilt) - x * Math.sin(tilt)) / .83;
+      const radius = Math.hypot(u, v);
+      const index = (72 + y) * canvas.width + 72 + x;
+      if (radius <= 51) {
+        surface.push({ index, u, v, x, dither: (x + y) & 3 });
+      } else if (radius <= 53) {
+        pixels[index] = radius > 52 ? edge : highlight;
+      } else if (Math.hypot(u, v - 6) < 53) {
+        pixels[index] = radius > 56 ? edge : Math.abs(u + 16) < 6 ? highlight : brass;
+      }
+    }
+  }
+
+  function draw(seconds: number) {
+    const phase = (seconds / 9) % 1;
+    const angle = phase * Math.PI * 2;
+    const cos = Math.cos(angle / 4 + .22);
+    const sin = Math.sin(angle / 4 + .22);
+    const reflection = 1.9 * Math.sin(angle);
+    const scan = phase < .83 ? (phase - .07) * 3 - 1.16 : 1.12 - (phase - .83) * 14;
+    for (const { index, u, v, x, dither } of surface) {
+      const a = (u * cos + v * sin) / 10;
+      const b = (v * cos - u * sin) / 10;
+      const row = Math.round(a), col = Math.round(b);
+      const dx = Math.abs(a - row) * 10, dy = Math.abs(b - col) * 10;
+      // Quarter-turn symmetry keeps the die map continuous across scan cycles.
+      const hi = Math.max(Math.abs(row), Math.abs(col));
+      const lo = Math.min(Math.abs(row), Math.abs(col));
+      const seed = (hi * 7 + lo * 13 + hi * lo * 3) % 19;
+      const glint = Math.sin((u + v * .48) / 20 + reflection);
+      const band = Math.floor(6 + 4 * glint + seed % 3 + dither * .23);
+      let color = colors[band];
+      if (Math.max(dx, dy) < 3.4 && seed % 3) color = colors[band - 1];
+      if (!(seed % 2) && ((dx > 3.3 && dy < 3.6) || (dy > 3.1 && dx < 2.6))) color = sand;
+      const distance = x / 53 - scan;
+      if ((seed % 5 === 2 || seed === 16) && distance > 0) color = dither ? shadow : colors[0];
+      if (Math.abs(distance) < .07) color = highlight;
+      pixels[index] = Math.max(dx, dy) > 4.22 ? edge : color;
+    }
+    context.putImageData(frame, 0, Math.round(1.7 * Math.sin(angle)));
+  }
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !reduced.matches;
+  let visible = false;
+  let elapsed = 0;
+  let timer: number | undefined;
+  function sync() {
+    window.clearInterval(timer);
+    button.setAttribute('aria-pressed', String(playing));
+    button.title = playing ? 'Pause wafer animation' : 'Play wafer animation';
+    if (playing && visible && !document.hidden) {
+      timer = window.setInterval(() => draw(elapsed += .05), 50);
+    }
+  }
+  button.onclick = () => { playing = !playing; sync(); };
+  reduced.onchange = () => { playing = !reduced.matches; sync(); };
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(button);
+  draw(0);
+  button.disabled = false;
+  sync();
+</script>
+
+<style>
+  .wafer {
+    flex: none;
+    width: clamp(64px, 22vw, 88px);
+    border-radius: 50%;
+  }
+  .wafer:disabled { visibility: hidden; }
+  canvas { width: 100%; image-rendering: pixelated; }
+  @media (min-width: 640px) {
+    .wafer { width: clamp(96px, 10vw, 124px); margin-right: 4%; }
+  }
+</style>

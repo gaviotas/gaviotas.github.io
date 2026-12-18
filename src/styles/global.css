@@ -1,0 +1,196 @@
+@font-face {
+    font-family: 'DM Sans';
+    src: url('/assets/fonts/dm-sans.ttf') format('truetype');
+    font-weight: 100 1000;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'DM Serif Text';
+    src: url('/assets/fonts/dm-serif-text.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+}
+
+/* Warm paper surfaces and berry-colored links. */
+:root {
+    color-scheme: light;
+    --bg-color: #fffaf3;
+    --surface-color: #f7ece2;
+    --border-color: #e6d6c9;
+    --text-color: #504340;
+    --heading-color: #382c2b;
+    --muted-color: #75635d;
+    --accent-color: #99465c;
+    --affiliation-color: #50683c;
+    --affiliation-background: #edf1e0;
+    --accent-ink: #fff;
+    --underline-color: #c7c7c7;
+    --accent-underline-color: #dfacb5;
+    --selection-color: #f7d7da;
+    --tag-background: #504340;
+    --tag-ink: #fff;
+}
+
+:root[data-theme="profile-dark"] {
+    color-scheme: dark;
+    --bg-color: #191b20;
+    --surface-color: #22252c;
+    --border-color: #363b45;
+    --text-color: #d3d6dc;
+    --heading-color: #f1f2f5;
+    --muted-color: #a8aeb9;
+    --accent-color: #f5adb9;
+    --affiliation-color: #8acbc3;
+    --affiliation-background: #243b3a;
+    --accent-ink: #191b20;
+    --underline-color: #606977;
+    --accent-underline-color: #965f73;
+    --selection-color: #674150;
+    --tag-background: #d3d6dc;
+    --tag-ink: #191b20;
+}
+
+
+html {
+    font-size: 0.9rem;
+}
+
+html, body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    color: var(--text-color);
+    min-height: 100vh;
+    background: var(--bg-color) !important;
+    background-size: auto !important;
+    animation: none !important;
+  }
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+h1, h2, .profile-name, .navbar-center a {
+    font-family: 'DM Serif Text', Georgia, serif;
+    font-weight: 400;
+}
+
+.research-keywords { display: flex; flex-wrap: wrap; gap: .375rem; padding-block: .5rem .25rem; }
+.research-keyword { color: var(--accent-color); background: var(--surface-color); font-size: .8rem; font-weight: 500; line-height: 1.5; padding: .125rem .5rem; border-radius: 1rem; max-width: 100%; overflow-wrap: anywhere; }
+
+.dm-serif-display-regular {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+.dm-serif-display-regular-italic {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+
+.link {
+    position: relative;
+    color: var(--accent-color);
+    font-weight: 500;
+    /* text-decoration: underline;
+    text-decoration-style: dotted; */
+    text-decoration: none;
+}
+
+.link:hover {
+    background-position: 0 0;
+    color: var(--accent-ink);
+    background-color: var(--accent-color);
+    text-decoration: none;
+    transition: background-color 0.4s ease;
+}
+
+.strong {
+    color: var(--accent-color);
+}
+
+.paper{
+    position: relative;
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--accent-color);
+}
+
+.paper:hover {
+    background-position: 0 0;
+    color: var(--accent-ink);
+    background-color: var(--accent-color);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.4s ease;
+}
+
+.artwork-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.number-list, .affiliation-emphasis {
+    display: inline;
+    font-weight: 550;
+    padding-inline: .18em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    background: var(--marker) center 80% / 100% 82% no-repeat;
+}
+
+.number-list {
+    color: var(--accent-color);
+    --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 24' preserveAspectRatio='none'%3E%3Cpath d='M2 6Q80 3 159 2L157 19Q106 18 0 23Z M1 9L3 4L156 1L159 15L157 16L1 20Z' fill='%23e68a99' opacity='.23'/%3E%3C/svg%3E");
+}
+
+.affiliation-emphasis {
+    color: var(--affiliation-color);
+    --marker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 24' preserveAspectRatio='none'%3E%3Cpath d='M3 4Q83 6 158 1L160 18Q78 20 1 22L2 16L0 14Z' fill='%2398b360' opacity='.25'/%3E%3C/svg%3E");
+}
+
+.tag{
+    /* font-weight: bold; */
+    font-size: 0.85rem;
+    background-color: var(--tag-background);
+    color: var(--tag-ink);
+    padding: 0px 6px;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+span {
+    display: inline-block
+}
+/* Quiet text hierarchy shared by the profile and content pages. */
+h1, h2, h3 {
+    color: var(--heading-color);
+}
+
+/* Author contribution markers sit above the baseline without changing row height. */
+.equal-note, .corresponding-note {
+    display: inline;
+    position: relative;
+    top: -0.45em;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+}
+
+/* Preserve original brand marks and research figures rather than inverting them. */
+[data-theme="profile-dark"] .experience-logo { background: #f9f9f9; box-sizing: content-box; padding: 5px 7px; border-radius: 3px; opacity: 1; }
+
+.page-title { font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.15; }
+.social-icons a { border-radius: 50%; }
+.social-icons a:is(:hover, :focus-visible) { color: var(--accent-color); background: var(--bg-color); }

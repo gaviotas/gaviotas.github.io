@@ -1,0 +1,115 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DateStamp from "../components/DateStamp.astro";
+import HonorIcon from "../components/HonorIcon.astro";
+import { awards, talks, papers } from "../lib/data";
+
+type EntryData = { id?: string; text: string; meta: string; detail?: string; icon?: string; conference?: string; years?: string; date?: string };
+const sections = [
+  { title: 'Awards & Honors', items: awards, heading: 'h1', entry: 'h2' },
+  { title: 'Selected Talks', items: talks, heading: 'h2', entry: 'h3' },
+] as const;
+---
+
+<BaseLayout title="Awards & Honors" sideBarActiveItemID="awards">
+  <div class="honors">
+    {sections.map(({ title, items, heading: Heading, entry: Entry }) => (
+      <section>
+        <Heading class={Heading === 'h1' ? 'page-title' : 'talks-title'}>
+          {Heading === 'h1' ? <>Awards &amp; <em>Honors</em></> : title}
+        </Heading>
+        <ul class="award-list">
+          {items.map((item: EntryData) => {
+            const paper = Heading === 'h2' && papers.find((p: { title: string }) => p.title.startsWith(item.text + ': '));
+            return (
+              <li id={item.id} class="award-row">
+                <div class="award-date">
+                  {item.date ? <DateStamp value={item.date.replace(".", "-")} /> : item.years}
+                </div>
+                <div class="illustration"><HonorIcon icon={item.icon ?? 'talk'} /></div>
+                <Entry class="entry-title">
+                  {paper ? (
+                    <a class="paper" href={paper.paper_pdf} target="_blank" rel="noopener noreferrer" aria-label={`${item.text} – CVPR 2022 paper (opens in a new tab)`}>
+                      {item.text} <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : item.icon === 'trophy' ? <span class="number-list">{item.text}</span> : item.text}
+                </Entry>
+                <p class="award-meta">
+                  {item.conference && <><strong>{item.conference} {item.date?.slice(0, 4)}</strong> · </>}
+                  {item.meta}
+                  {item.detail && <><span class="separator"> · </span><span class="detail"><span class="affiliation-emphasis">{item.detail}</span></span></>}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .honors { width: min(51rem, 100%); }
+  @media (min-width: 768px) { .honors { width: min(51rem, 85vw); } }
+  @media (min-width: 1024px) { .honors { width: min(51rem, 62vw); } }
+  .page-title em { color: var(--accent-color); }
+  .talks-title { font-size: 2.22rem; line-height: 1.2; margin-top: 3rem; }
+  .award-list {
+    margin-top: 1.25rem;
+    border-top: 3px double color-mix(in srgb, var(--border-color), var(--accent-color) 40%);
+  }
+  .award-row:target { background: var(--surface-color); }
+  .award-row {
+    scroll-margin-top: 6rem;
+    display: grid;
+    grid-template-columns: 7.8rem 1fr 2rem;
+    grid-template-areas: "date title icon" "date meta icon";
+    column-gap: 1.25rem;
+    align-items: start;
+    padding: 1.45rem 0;
+    border-bottom: 1px dashed var(--border-color);
+  }
+  .illustration { grid-area: icon; align-self: center; filter: sepia(.6) saturate(.8) contrast(.97); }
+  .award-date {
+    grid-area: date;
+    margin-top: .17rem;
+    border-right: 1px solid var(--border-color);
+    color: var(--muted-color);
+    font-size: .96rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .entry-title { text-wrap: balance; grid-area: title; font: 400 1.4rem/1.25 'DM Serif Text', Georgia, serif; letter-spacing: -.01em; color: var(--heading-color); }
+  .award-meta { grid-area: meta; color: var(--muted-color); margin-top: .28rem; text-wrap: pretty; }
+  .entry-title .number-list { font-weight: inherit; }
+  .award-meta strong { color: var(--accent-color); font-weight: 650; white-space: nowrap; }
+  .separator { display: inline; }
+  .paper { position: relative; color: inherit; }
+  .paper::after { content: ""; position: absolute; inset: -12px 0; }
+  .paper span { color: var(--accent-color); font: 500 .94em 'DM Sans', sans-serif; }
+  .paper:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 639px) {
+    .award-row { grid-template-columns: 1fr 1.95rem; grid-template-areas: "date icon" "title icon" "meta icon"; column-gap: 1rem; padding: 1.25rem 0; }
+    .entry-title { font-size: 1.25rem; margin-top: .25rem; }
+    .award-date { font-size: .87rem; margin: 0; border: none; }
+    .award-meta .separator { display: none; }
+    .award-meta .detail { display: block; }
+    .award-meta { font-size: .95rem; }
+    .talks-title { font-size: 1.83rem; margin-top: 2.5rem; }
+  }
+</style>
+
+<script>
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  for (const row of document.querySelectorAll<HTMLElement>('.award-row')) {
+    const play = () => {
+      if (motion.matches) row.classList.add('play');
+    };
+    const reset = () => row.classList.remove('play');
+    row.onpointerenter = event => { if (event.pointerType === 'mouse') play(); };
+    row.addEventListener('click', play);
+    row.addEventListener('focusin', play);
+    row.onanimationend = reset;
+    row.addEventListener('animationcancel', reset);
+  }
+</script>
