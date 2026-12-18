@@ -6,7 +6,7 @@ The site was migrated from Jekyll to the actual template from [Meng Chen's acade
 
 ## Local development
 
-Requires Node.js 22.12 or later.
+Requires Node.js 22.23.4 or later.
 
 ```bash
 npm ci
